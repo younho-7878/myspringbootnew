@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,13 +23,18 @@ public class AddrBookController {
 	@Autowired
 	AddrBookDAO dao;
 	
+
+	
 	//과제
-	@RequestMapping("/addrbook_update.do")
+	@RequestMapping("/update.do")
 	public String update(AddrBookVO vo) throws Exception {	
-		dao.updateDB(vo);
 		
-		return "redirect:addrbook_list";// jsp file name
+		System.out.println("vo=" + vo);
+		dao.updateDB(vo);
+		return "redirect:addrbook_list.do";// jsp file name
 	}
+	
+	
 	@RequestMapping("/addrbook_edit_form.do")
 	public String edit(HttpServletRequest req) throws Exception {
 		
@@ -73,6 +79,12 @@ public class AddrBookController {
 		return "addrbook_list";
 	}
 	
-	
+	@RequestMapping("/edit.do")
+	public String edit(@RequestParam("abId") int abId, HttpServletRequest req)throws Exception {
+		AddrBookVO vo = dao.getDB(abId);
+		req.setAttribute("ab", vo);
+		return "addrbook_form";// jsp file name
+	}
+
 
 }

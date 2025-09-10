@@ -37,11 +37,19 @@ public class AddrBookDAO {
 		return session.selectOne("getDB", abId);
 	}
 	
-	//과제
-	public int updateDB(AddrBookVO abId) throws Exception {		
-		return session.update("updateDB", abId);
-		
-	}
+	/*
+	 * //과제 public int updateDB(AddrBookVO abId) throws Exception { return
+	 * session.update("updateDB", abId);
+	 * 
+	 * }
+	 */
+	
+		public int updateDB(AddrBookVO abId) throws Exception { return
+		  session.update("updateDB", abId);
+		  
+		  }
+	
+	
 	
 	
 	public boolean deleteDB(int abId) throws Exception {
